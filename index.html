@@ -1,1 +1,136 @@
-teste
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intermediei</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f8;color:#142b40;font-family:Arial,sans-serif}
+header{background:#142b40;color:white;padding:24px}
+header h1{margin:0}
+main{max-width:650px;margin:auto;padding:16px}
+nav{display:flex;gap:8px;padding:12px;background:white;flex-wrap:wrap}
+button{background:#087d70;color:white;border:0;border-radius:10px;padding:12px;cursor:pointer}
+input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+article,form{background:white;padding:18px;border-radius:16px;margin-bottom:14px}
+.price{color:#087d70;font-size:24px;font-weight:bold}
+small{color:#667788}
+</style>
+</head>
+<body>
+<header>
+<h1>Intermediei</h1>
+<p>Conecte. Negocie.</p>
+</header>
+<nav>
+<button onclick="show('feed')">Feed</button>
+<button onclick="show('sell')">Anunciar</button>
+<button onclick="show('buy')">Comprar</button>
+<button onclick="show('profile')">Perfil</button>
+</nav>
+<main>
+<section id="feed">
+<h2>Encontre seu próximo veículo</h2>
+<input id="search" placeholder="Buscar veículo ou cidade" oninput="render()">
+<div id="cards"></div>
+</section>
+<section id="sell" hidden>
+<form id="seller">
+<h2>Publicar veículo</h2>
+<input name="model" placeholder="Modelo do veículo" required>
+<select name="kind">
+<option>Carro</option>
+<option>Moto</option>
+</select>
+<input name="price" type="number" min="1" placeholder="Preço em reais" required>
+<input name="city" placeholder="Cidade" required>
+<button>Publicar anúncio local</button>
+</form>
+</section>
+<section id="buy" hidden>
+<form id="buyer">
+<h2>Encontre seu match</h2>
+<input name="model" placeholder="Qual veículo você procura?" required>
+<input name="budget" type="number" min="1" placeholder="Seu orçamento máximo" required>
+<button>Encontrar oportunidades</button>
+</form>
+<div id="matches"></div>
+</section>
+<section id="profile" hidden>
+<form id="user">
+<h2>Meu perfil</h2>
+<input name="name" placeholder="Seu nome" required>
+<select name="role">
+<option>Comprador</option>
+<option>Vendedor</option>
+<option>Comprador e vendedor</option>
+</select>
+<button>Salvar perfil</button>
+</form>
+<p id="status"></p>
+</section>
+<small>Intermediei 0.2 — Protótipo local</small>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+let cars=JSON.parse(localStorage.getItem('cars')||'null')||[
+{model:'Chevrolet Onix 2020',price:55000,city:'Salvador',kind:'Carro',demo:true},
+{model:'Honda CG 160',price:14000,city:'Salvador',kind:'Moto',demo:true}
+];
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);
+}
+function list(target,items){
+target.replaceChildren();
+if(!items.length)target.textContent='Nenhum veículo encontrado.';
+items.forEach(c=>{
+const a=document.createElement('article');
+const h=document.createElement('h2');
+h.textContent=c.model;
+const p=document.createElement('p');
+p.className='price';
+p.textContent=Number(c.price).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const d=document.createElement('p');
+d.textContent=c.kind+' | '+c.city+(c.demo?' | Exemplo fictício':'');
+a.append(h,p,d);
+target.append(a);
+});
+}
+function render(){
+const q=get('search').value.toLowerCase();
+list(get('cards'),cars.filter(c=>(c.model+' '+c.city).toLowerCase().includes(q)));
+}
+get('seller').onsubmit=e=>{
+e.preventDefault();
+cars.push(Object.fromEntries(new FormData(e.target)));
+localStorage.setItem('cars',JSON.stringify(cars));
+e.target.reset();
+show('feed');
+render();
+};
+get('buyer').onsubmit=e=>{
+e.preventDefault();
+const f=new FormData(e.target);
+list(get('matches'),cars.filter(c=>c.model.toLowerCase().includes(f.get('model').toLowerCase())&&Number(c.price)<=Number(f.get('budget'))));
+};
+function profile(){
+const u=JSON.parse(localStorage.getItem('profile')||'null');
+if(u){
+get('user').elements.name.value=u.name;
+get('user').elements.role.value=u.role;
+get('status').textContent='Perfil local: '+u.name+' — '+u.role;
+}
+}
+get('user').onsubmit=e=>{
+e.preventDefault();
+localStorage.setItem('profile',JSON.stringify(Object.fromEntries(new FormData(e.target))));
+profile();
+};
+profile();
+render();
+</script>
+</body>
+</html>
+
