@@ -1,136 +1,245 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Intermediei</title>
+<title>Intermediei | Compra e Venda de Veículos</title>
+<meta name="description" content="Intermediação de carros e motos em Salvador e região.">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f5f8;color:#142b40;font-family:Arial,sans-serif}
-header{background:#142b40;color:white;padding:24px}
-header h1{margin:0}
-main{max-width:650px;margin:auto;padding:16px}
-nav{display:flex;gap:8px;padding:12px;background:white;flex-wrap:wrap}
-button{background:#087d70;color:white;border:0;border-radius:10px;padding:12px;cursor:pointer}
-input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
-article,form{background:white;padding:18px;border-radius:16px;margin-bottom:14px}
-.price{color:#087d70;font-size:24px;font-weight:bold}
-small{color:#667788}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0B1426;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 5%;border-bottom:1px solid #26354d;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.logo{display:flex;align-items:center;gap:10px;font-size:29px;font-weight:bold;letter-spacing:-1px}
+.logo span{color:#3478FF}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+a{color:inherit;text-decoration:none}
+nav a{font-size:13px;color:#c6d2e5}
+.hero{padding:75px 6%;background:radial-gradient(ellipse at top right,#16468b,#0B1426 65%)}
+.hero h1{font-size:clamp(38px,7vw,72px);max-width:800px;line-height:1.08;margin:20px 0}
+.hero h1 span{color:#6499ff}
+.hero p{color:#bac8df;max-width:570px;line-height:1.7}
+.eyebrow{color:#6499ff;font-size:12px;letter-spacing:3px;font-weight:bold}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+button,.btn{display:inline-block;background:#3478FF;color:white;border:0;border-radius:10px;padding:16px 22px;font-size:15px;font-weight:bold;cursor:pointer}
+.secondary{background:transparent;border:1px solid #6499ff}
+section{padding:45px 6%;max-width:1200px;margin:auto}
+h2{font-size:30px;margin-top:0}
+.muted{color:#bac8df;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#142139;border:1px solid #293c59;padding:24px;border-radius:16px}
+.card h3{margin:12px 0}
+.card p{color:#bac8df;line-height:1.6}
+.symbol{font-size:30px}
+form{background:#142139;border:1px solid #293c59;border-radius:16px;padding:24px;max-width:650px}
+label{display:block;margin:14px 0 6px;font-size:14px}
+input,select,textarea{width:100%;background:#0B1426;color:#fff;border:1px solid #40516c;border-radius:8px;padding:14px;font-size:16px}
+textarea{min-height:100px}
+form button{width:100%;margin-top:20px}
+.consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.5}
+.consent input{width:auto;margin-top:4px}
+.empty{text-align:center;padding:40px 20px;border:1px dashed #40516c;border-radius:16px}
+footer{padding:35px 6%;border-top:1px solid #293c59;color:#bac8df;font-size:13px;line-height:1.8}
+.whatsapp{position:fixed;right:18px;bottom:18px;background:#168447;border-radius:40px;padding:15px 20px;color:white;font-weight:bold;box-shadow:0 4px 20px #0005}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
+
 <header>
-<h1>Intermediei</h1>
-<p>Conecte. Negocie.</p>
-</header>
+<a class="logo" href="#">
+<svg width="44" height="36" viewBox="0 0 100 75" aria-hidden="true">
+<path d="M10 35 L38 8 L66 35" fill="none" stroke="#3478FF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 40 L62 67 L90 40" fill="none" stroke="white" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+intermediei<span>.</span>
+</a>
 <nav>
-<button onclick="show('feed')">Feed</button>
-<button onclick="show('sell')">Anunciar</button>
-<button onclick="show('buy')">Comprar</button>
-<button onclick="show('profile')">Perfil</button>
+<a href="#inicio">Início</a>
+<a href="#veiculos">Veículos</a>
+<a href="#servicos">Serviços</a>
+<a href="#cadastro">Cadastro</a>
 </nav>
-<main>
-<section id="feed">
-<h2>Encontre seu próximo veículo</h2>
-<input id="search" placeholder="Buscar veículo ou cidade" oninput="render()">
-<div id="cards"></div>
+</header>
+
+<div class="hero" id="inicio">
+<div class="eyebrow">INTERMEDIAÇÃO AUTOMOTIVA</div>
+<h1>Seu próximo negócio <span>começa aqui.</span></h1>
+<p>Uma nova maneira de comprar e vender carros e motos. Conectamos pessoas, oportunidades e negócios com praticidade e transparência.</p>
+<div class="actions">
+<button onclick="abrirCadastro('Vender')">Quero vender</button>
+<button class="secondary" onclick="abrirCadastro('Comprar')">Quero comprar</button>
+</div>
+<p>📍 Salvador e região metropolitana</p>
+</div>
+
+<section id="servicos">
+<div class="eyebrow">NOSSAS SOLUÇÕES</div>
+<h2>Mais que uma negociação.</h2>
+<div class="grid">
+
+<div class="card">
+<div class="symbol">🚘</div>
+<h3>Venda assistida</h3>
+<p>Divulgação estratégica e auxílio na negociação do seu veículo.</p>
+<button onclick="abrirCadastro('Vender')">Anunciar veículo</button>
+</div>
+
+<div class="card">
+<div class="symbol">🔎</div>
+<h3>Busca personalizada</h3>
+<p>Buscamos oportunidades de acordo com seu perfil e orçamento.</p>
+<button onclick="abrirCadastro('Comprar')">Encontrar veículo</button>
+</div>
+
+<div class="card">
+<div class="symbol">📸</div>
+<h3>Marketing automotivo</h3>
+<p>Produção de conteúdo e divulgação para ampliar a visibilidade do seu veículo.</p>
+<a class="btn" href="https://wa.me/5571993119091?text=Quero%20conhecer%20o%20marketing%20automotivo">Saiba mais</a>
+</div>
+
+<div class="card">
+<div class="symbol">🤝</div>
+<h3>Parcerias comerciais</h3>
+<p>Conexões e oportunidades para profissionais e empresas do setor automotivo.</p>
+<a class="btn" href="https://wa.me/5571993119091?text=Quero%20ser%20um%20parceiro">Seja parceiro</a>
+</div>
+
+<div class="card">
+<div class="symbol">🛡️</div>
+<h3>Negociação responsável</h3>
+<p>Orientação, transparência e acompanhamento para compradores e vendedores.</p>
+<a class="btn" href="https://wa.me/5571993119091">Fale conosco</a>
+</div>
+
+</div>
 </section>
-<section id="sell" hidden>
-<form id="seller">
-<h2>Publicar veículo</h2>
-<input name="model" placeholder="Modelo do veículo" required>
-<select name="kind">
+
+<section id="veiculos">
+<div class="eyebrow">VITRINE AUTOMOTIVA</div>
+<h2>Veículos disponíveis</h2>
+<div class="empty">
+<div class="symbol">🚙</div>
+<h3>Em breve, novas oportunidades.</h3>
+<p class="muted">Cadastre seu veículo ou informe o que está procurando.</p>
+<button onclick="abrirCadastro('Comprar')">Solicitar busca</button>
+</div>
+</section>
+
+<section>
+<h2>Como funciona?</h2>
+<div class="grid">
+<div class="card">
+<h3>01. Cadastre-se</h3>
+<p>Informe o veículo que deseja comprar ou vender.</p>
+</div>
+<div class="card">
+<h3>02. Conectamos</h3>
+<p>Buscamos oportunidades compatíveis com seu perfil.</p>
+</div>
+<div class="card">
+<h3>03. Negocie</h3>
+<p>Receba orientação e decida sobre a conclusão do negócio.</p>
+</div>
+</div>
+</section>
+
+<section id="cadastro">
+<div class="eyebrow">VAMOS COMEÇAR</div>
+<h2>Seu próximo negócio</h2>
+<p class="muted">Preencha as informações para iniciar seu atendimento pelo WhatsApp.</p>
+
+<form id="formulario">
+<label for="objetivo">O que deseja fazer?</label>
+<select id="objetivo" required>
+<option value="Comprar">Comprar um veículo</option>
+<option value="Vender">Vender um veículo</option>
+</select>
+
+<label for="nome">Nome completo</label>
+<input id="nome" autocomplete="name" required>
+
+<label for="cidade">Cidade</label>
+<input id="cidade" required>
+
+<label for="tipo">Tipo de veículo</label>
+<select id="tipo">
 <option>Carro</option>
 <option>Moto</option>
 </select>
-<input name="price" type="number" min="1" placeholder="Preço em reais" required>
-<input name="city" placeholder="Cidade" required>
-<button>Publicar anúncio local</button>
+
+<label for="modelo">Marca e modelo</label>
+<input id="modelo" placeholder="Ex.: Toyota Corolla" required>
+
+<label for="ano">Ano de fabricação ou preferência</label>
+<input id="ano" placeholder="Ex.: 2022">
+
+<label for="valor">Valor pretendido ou orçamento (R$)</label>
+<input id="valor" type="number" min="1" required>
+
+<div id="dadosVenda" hidden>
+<label for="km">Quilometragem</label>
+<input id="km" type="number" min="0">
+</div>
+
+<label for="obs">Informações adicionais</label>
+<textarea id="obs" placeholder="Conte mais sobre o que procura ou deseja vender."></textarea>
+
+<label class="consent">
+<input type="checkbox" required>
+<span>Concordo em encaminhar os dados informados à Intermediei pelo WhatsApp para atendimento comercial. Este formulário não armazena os dados em um banco de dados.</span>
+</label>
+
+<button type="submit">Enviar pelo WhatsApp</button>
 </form>
 </section>
-<section id="buy" hidden>
-<form id="buyer">
-<h2>Encontre seu match</h2>
-<input name="model" placeholder="Qual veículo você procura?" required>
-<input name="budget" type="number" min="1" placeholder="Seu orçamento máximo" required>
-<button>Encontrar oportunidades</button>
-</form>
-<div id="matches"></div>
-</section>
-<section id="profile" hidden>
-<form id="user">
-<h2>Meu perfil</h2>
-<input name="name" placeholder="Seu nome" required>
-<select name="role">
-<option>Comprador</option>
-<option>Vendedor</option>
-<option>Comprador e vendedor</option>
-</select>
-<button>Salvar perfil</button>
-</form>
-<p id="status"></p>
-</section>
-<small>Intermediei 0.2 — Protótipo local</small>
-</main>
+
+<footer>
+<h2>intermediei.</h2>
+<p>Conectamos pessoas. Facilitamos negócios.</p>
+<p>Salvador — Bahia</p>
+<a href="https://www.instagram.com/intermediei.br/">Instagram: @intermediei.br</a>
+<p>WhatsApp: (71) 99311-9091</p>
+<p>© Intermediei. Todos os direitos reservados.</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/5571993119091">WhatsApp</a>
+
 <script>
-const get=id=>document.getElementById(id);
-let cars=JSON.parse(localStorage.getItem('cars')||'null')||[
-{model:'Chevrolet Onix 2020',price:55000,city:'Salvador',kind:'Carro',demo:true},
-{model:'Honda CG 160',price:14000,city:'Salvador',kind:'Moto',demo:true}
+const campo = id => document.getElementById(id);
+function atualizar(){
+campo('dadosVenda').hidden = campo('objetivo').value !== 'Vender';
+}
+function abrirCadastro(tipo){
+campo('objetivo').value = tipo;
+atualizar();
+campo('cadastro').scrollIntoView({behavior:'smooth'});
+}
+campo('objetivo').addEventListener('change',atualizar);
+
+campo('formulario').addEventListener('submit',function(e){
+e.preventDefault();
+let mensagem = [
+'Olá, Intermediei!',
+'Gostaria de iniciar um atendimento.',
+'',
+'Objetivo: '+campo('objetivo').value,
+'Nome: '+campo('nome').value,
+'Cidade: '+campo('cidade').value,
+'Tipo: '+campo('tipo').value,
+'Modelo: '+campo('modelo').value,
+'Ano: '+campo('ano').value,
+'Valor: '+Number(campo('valor').value).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
 ];
-function show(id){
-document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);
+if(campo('objetivo').value==='Vender'){
+mensagem.push('Quilometragem: '+campo('km').value);
 }
-function list(target,items){
-target.replaceChildren();
-if(!items.length)target.textContent='Nenhum veículo encontrado.';
-items.forEach(c=>{
-const a=document.createElement('article');
-const h=document.createElement('h2');
-h.textContent=c.model;
-const p=document.createElement('p');
-p.className='price';
-p.textContent=Number(c.price).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const d=document.createElement('p');
-d.textContent=c.kind+' | '+c.city+(c.demo?' | Exemplo fictício':'');
-a.append(h,p,d);
-target.append(a);
+mensagem.push('Observações: '+campo('obs').value);
+window.location.href='https://wa.me/5571993119091?text='+encodeURIComponent(mensagem.join('\n'));
 });
-}
-function render(){
-const q=get('search').value.toLowerCase();
-list(get('cards'),cars.filter(c=>(c.model+' '+c.city).toLowerCase().includes(q)));
-}
-get('seller').onsubmit=e=>{
-e.preventDefault();
-cars.push(Object.fromEntries(new FormData(e.target)));
-localStorage.setItem('cars',JSON.stringify(cars));
-e.target.reset();
-show('feed');
-render();
-};
-get('buyer').onsubmit=e=>{
-e.preventDefault();
-const f=new FormData(e.target);
-list(get('matches'),cars.filter(c=>c.model.toLowerCase().includes(f.get('model').toLowerCase())&&Number(c.price)<=Number(f.get('budget'))));
-};
-function profile(){
-const u=JSON.parse(localStorage.getItem('profile')||'null');
-if(u){
-get('user').elements.name.value=u.name;
-get('user').elements.role.value=u.role;
-get('status').textContent='Perfil local: '+u.name+' — '+u.role;
-}
-}
-get('user').onsubmit=e=>{
-e.preventDefault();
-localStorage.setItem('profile',JSON.stringify(Object.fromEntries(new FormData(e.target))));
-profile();
-};
-profile();
-render();
+atualizar();
 </script>
+
 </body>
 </html>
-
