@@ -1,5 +1,6 @@
-/* Use apenas a chave publishable do projeto. Nunca use senhas, service_role ou sb_secret aqui. */
+/* Autenticação habilitada somente na prévia. Use apenas chave publishable. */
+const intermedieiPreview = location.origin === "https://deploy-preview-1--intermediei.netlify.app";
 window.INTERMEDIEI_AUTH = Object.freeze({
-  url: "",
-  publishableKey: ""
+  url: intermedieiPreview ? "https://ykpltxsyneiysmvuzfub.supabase.co" : "",
+  publishableKey: intermedieiPreview ? "sb_publishable_HWDUcUqDrLhHH7wF4Xe0-g_Ys3eZLWV" : ""
 });
