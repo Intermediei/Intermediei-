@@ -3,6 +3,20 @@
 -- retenção, equipe, política de privacidade e operação do processo.
 begin;
 
+-- Instalação inicial: interrompe se houver qualquer objeto homônimo.
+do $$
+begin
+  if to_regnamespace('im_verif_private') is not null
+    or to_regclass('public.im_verification_requests') is not null
+    or exists(select 1 from storage.buckets where id='im-verification-private')
+    or exists(select 1 from pg_catalog.pg_policies
+              where schemaname='storage' and tablename='objects' and policyname like 'im_verif_%')
+    or exists(select 1 from pg_catalog.pg_proc p join pg_catalog.pg_namespace n on n.oid=p.pronamespace
+              where n.nspname='public' and p.proname in ('im_verification_mode','im_verification_start',
+                  'im_verification_submit','im_verification_review'))
+  then raise exception 'IM_ALREADY_INSTALLED: no changes made'; end if;
+end $$;
+
 create schema if not exists im_verif_private;
 revoke all on schema im_verif_private from public, anon, authenticated;
 grant usage on schema im_verif_private to authenticated;
@@ -12,6 +26,7 @@ create table if not exists im_verif_private.pilot_members (
   role text not null check (role in ('seller','reviewer')),
   enabled boolean not null default false
 );
+alter table im_verif_private.pilot_members enable row level security;
 revoke all on im_verif_private.pilot_members from public, anon, authenticated;
 
 create table if not exists public.im_verification_requests (
@@ -55,7 +70,6 @@ $$;
 revoke all on function im_verif_private.is_pilot(text) from public, anon, authenticated;
 grant execute on function im_verif_private.is_pilot(text) to authenticated;
 
-drop policy if exists im_verif_read_own_or_staff on public.im_verification_requests;
 create policy im_verif_read_own_or_staff on public.im_verification_requests
 for select to authenticated using (
   (user_id=(select auth.uid()) and (select im_verif_private.is_pilot('seller')))
@@ -101,32 +115,24 @@ $$;
 revoke all on function im_verif_private.storage_access(text,text) from public, anon, authenticated;
 grant execute on function im_verif_private.storage_access(text,text) to authenticated;
 -- Anon guard never calls the privileged helper, even when unrelated bucket policies are broad.
-drop policy if exists im_verif_no_anon on storage.objects;
 create policy im_verif_no_anon on storage.objects as restrictive for all to anon
 using (bucket_id <> 'im-verification-private') with check (bucket_id <> 'im-verification-private');
 
-drop policy if exists im_verif_read_guard on storage.objects;
-drop policy if exists im_verif_read on storage.objects;
 create policy im_verif_read_guard on storage.objects as restrictive for select to authenticated
 using (bucket_id <> 'im-verification-private' or im_verif_private.storage_access(name,'read'));
 create policy im_verif_read on storage.objects for select to authenticated
 using (bucket_id='im-verification-private' and im_verif_private.storage_access(name,'read'));
 
-drop policy if exists im_verif_insert_guard on storage.objects;
-drop policy if exists im_verif_insert on storage.objects;
 create policy im_verif_insert_guard on storage.objects as restrictive for insert to authenticated
 with check (bucket_id <> 'im-verification-private' or im_verif_private.storage_access(name,'write'));
 create policy im_verif_insert on storage.objects for insert to authenticated
 with check (bucket_id='im-verification-private' and im_verif_private.storage_access(name,'write'));
 
-drop policy if exists im_verif_delete_guard on storage.objects;
-drop policy if exists im_verif_delete_draft on storage.objects;
 create policy im_verif_delete_guard on storage.objects as restrictive for delete to authenticated
 using (bucket_id <> 'im-verification-private' or im_verif_private.storage_access(name,'write'));
 create policy im_verif_delete_draft on storage.objects for delete to authenticated
 using (bucket_id='im-verification-private' and im_verif_private.storage_access(name,'write'));
 
-drop policy if exists im_verif_no_move on storage.objects;
 create policy im_verif_no_move on storage.objects as restrictive for update to authenticated
 using (bucket_id <> 'im-verification-private') with check (bucket_id <> 'im-verification-private');
 
