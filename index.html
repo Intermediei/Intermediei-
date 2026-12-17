@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intermediei | Compra e Venda de Veículos</title>
-<meta name="description" content="Intermediação de carros e motos em Salvador e região.">
+<meta name="theme-color" content="#0B1426">
+<meta name="description" content="Intermediação para compra e venda de carros e motos.">
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -14,6 +15,9 @@ header{padding:22px 5%;border-bottom:1px solid #26354d;display:flex;align-items:
 .logo span{color:#3478FF}
 nav{display:flex;gap:18px;flex-wrap:wrap}
 a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #b9d0ff;outline-offset:4px}
+.skip{position:absolute;top:8px;left:8px;z-index:2;transform:translateY(-150%);background:#fff;color:#0b1426;padding:10px;border-radius:8px}
+.skip:focus{transform:none}
 nav a{font-size:13px;color:#c6d2e5}
 .hero{padding:75px 6%;background:radial-gradient(ellipse at top right,#16468b,#0B1426 65%)}
 .hero h1{font-size:clamp(38px,7vw,72px);max-width:800px;line-height:1.08;margin:20px 0}
@@ -23,7 +27,7 @@ nav a{font-size:13px;color:#c6d2e5}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 button,.btn{display:inline-block;background:#3478FF;color:white;border:0;border-radius:10px;padding:16px 22px;font-size:15px;font-weight:bold;cursor:pointer}
 .secondary{background:transparent;border:1px solid #6499ff}
-section{padding:45px 6%;max-width:1200px;margin:auto}
+section{padding:45px 6%;max-width:1200px;margin:auto;scroll-margin-top:12px}
 h2{font-size:30px;margin-top:0}
 .muted{color:#bac8df;line-height:1.7}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -32,6 +36,7 @@ h2{font-size:30px;margin-top:0}
 .card p{color:#bac8df;line-height:1.6}
 .symbol{font-size:30px}
 form{background:#142139;border:1px solid #293c59;border-radius:16px;padding:24px;max-width:650px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
 label{display:block;margin:14px 0 6px;font-size:14px}
 input,select,textarea{width:100%;background:#0B1426;color:#fff;border:1px solid #40516c;border-radius:8px;padding:14px;font-size:16px}
 textarea{min-height:100px}
@@ -41,10 +46,17 @@ form button{width:100%;margin-top:20px}
 .empty{text-align:center;padding:40px 20px;border:1px dashed #40516c;border-radius:16px}
 footer{padding:35px 6%;border-top:1px solid #293c59;color:#bac8df;font-size:13px;line-height:1.8}
 .whatsapp{position:fixed;right:18px;bottom:18px;background:#168447;border-radius:40px;padding:15px 20px;color:white;font-weight:bold;box-shadow:0 4px 20px #0005}
+.actions .text-link{display:inline-flex;align-items:center;min-height:44px;color:#c6d7ff;text-decoration:underline;text-underline-offset:4px;padding-inline:8px}
+details{border-bottom:1px solid #40516c;padding:12px 0;max-width:68ch}
+summary{cursor:pointer;font-weight:bold;min-height:32px}
+.hero h1{overflow-wrap:anywhere}
+@media(max-width:600px){.hero{padding-block:42px}.grid{grid-template-columns:minmax(0,1fr)}.whatsapp{position:static;display:inline-block;margin:0 6% 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
+<a class="skip" href="#inicio">Ir para o conteúdo</a>
 
 <header>
 <a class="logo" href="#">
@@ -54,23 +66,26 @@ footer{padding:35px 6%;border-top:1px solid #293c59;color:#bac8df;font-size:13px
 </svg>
 intermediei<span>.</span>
 </a>
-<nav>
+<nav aria-label="Menu principal">
 <a href="#inicio">Início</a>
 <a href="#veiculos">Veículos</a>
 <a href="#servicos">Serviços</a>
 <a href="#cadastro">Cadastro</a>
+<a href="conta.html">Minha conta</a>
+<a href="parceiros.html">Parceiros</a>
 </nav>
 </header>
 
-<div class="hero" id="inicio">
+<main>
+<div class="hero" id="inicio" tabindex="-1">
 <div class="eyebrow">INTERMEDIAÇÃO AUTOMOTIVA</div>
-<h1>Seu próximo negócio <span>começa aqui.</span></h1>
-<p>Uma nova maneira de comprar e vender carros e motos. Conectamos pessoas, oportunidades e negócios com praticidade e transparência.</p>
+<h1>Compre ou venda <span>com a Intermediei.</span></h1>
+<p>Intermediação para carros e motos. Conte o que você quer vender ou encontrar, e nossa equipe ajuda no próximo passo.</p>
 <div class="actions">
 <button onclick="abrirCadastro('Vender')">Quero vender</button>
 <button class="secondary" onclick="abrirCadastro('Comprar')">Quero comprar</button>
+<a class="text-link" href="parceiros.html#lojas">Tenho uma loja</a>
 </div>
-<p>📍 Salvador e região metropolitana</p>
 </div>
 
 <section id="servicos">
@@ -102,8 +117,8 @@ intermediei<span>.</span>
 <div class="card">
 <div class="symbol">🤝</div>
 <h3>Parcerias comerciais</h3>
-<p>Conexões e oportunidades para profissionais e empresas do setor automotivo.</p>
-<a class="btn" href="https://wa.me/5571993119091?text=Quero%20ser%20um%20parceiro">Seja parceiro</a>
+<p>Escolha veículos do seu estoque para uma ação de fotos, divulgação e triagem de interessados.</p>
+<a class="btn" href="parceiros.html#lojas">Conheça a parceria para lojas</a>
 </div>
 
 <div class="card">
@@ -131,16 +146,16 @@ intermediei<span>.</span>
 <h2>Como funciona?</h2>
 <div class="grid">
 <div class="card">
-<h3>01. Cadastre-se</h3>
-<p>Informe o veículo que deseja comprar ou vender.</p>
+<h3>01. Conte o que procura</h3>
+<p>Você começa pelo WhatsApp, sem precisar criar conta ou anexar documentos.</p>
 </div>
 <div class="card">
-<h3>02. Conectamos</h3>
-<p>Buscamos oportunidades compatíveis com seu perfil.</p>
+<h3>02. Converse com nossa equipe</h3>
+<p>Entendemos seu objetivo e explicamos as opções de compra ou venda assistida.</p>
 </div>
 <div class="card">
-<h3>03. Negocie</h3>
-<p>Receba orientação e decida sobre a conclusão do negócio.</p>
+<h3>03. Decida como seguir</h3>
+<p>Se quiser publicar um anúncio, os documentos são analisados em área privada.</p>
 </div>
 </div>
 </section>
@@ -148,7 +163,7 @@ intermediei<span>.</span>
 <section id="cadastro">
 <div class="eyebrow">VAMOS COMEÇAR</div>
 <h2>Seu próximo negócio</h2>
-<p class="muted">Preencha as informações para iniciar seu atendimento pelo WhatsApp.</p>
+<p class="muted" id="cadastro-ajuda">Preencha as informações para iniciar seu atendimento pelo WhatsApp.</p>
 
 <form id="formulario">
 <label for="objetivo">O que deseja fazer?</label>
@@ -157,44 +172,58 @@ intermediei<span>.</span>
 <option value="Vender">Vender um veículo</option>
 </select>
 
+<fieldset id="comprador-nome">
 <label for="nome">Nome completo</label>
 <input id="nome" autocomplete="name" required>
+</fieldset>
 
 <label for="cidade">Cidade</label>
-<input id="cidade" required>
+<input id="cidade" autocomplete="address-level2" maxlength="80" required>
 
+<fieldset id="comprador-tipo">
 <label for="tipo">Tipo de veículo</label>
 <select id="tipo">
 <option>Carro</option>
 <option>Moto</option>
 </select>
+</fieldset>
 
 <label for="modelo">Marca e modelo</label>
-<input id="modelo" placeholder="Ex.: Toyota Corolla" required>
+<input id="modelo" placeholder="Ex.: Toyota Corolla" maxlength="100" required>
 
-<label for="ano">Ano de fabricação ou preferência</label>
-<input id="ano" placeholder="Ex.: 2022">
+<label for="ano" id="ano-rotulo">Ano de fabricação ou preferência</label>
+<input id="ano" aria-describedby="ano-ajuda" inputmode="numeric" placeholder="Ex.: 2022" maxlength="24">
+<small id="ano-ajuda" class="muted" hidden>Use quatro dígitos, como 2022.</small>
 
-<label for="valor">Valor pretendido ou orçamento (R$)</label>
+<fieldset id="comprador-detalhes">
+<label for="valor">Orçamento (R$)</label>
 <input id="valor" type="number" min="1" required>
 
-<div id="dadosVenda" hidden>
-<label for="km">Quilometragem</label>
-<input id="km" type="number" min="0">
-</div>
-
 <label for="obs">Informações adicionais</label>
-<textarea id="obs" placeholder="Conte mais sobre o que procura ou deseja vender."></textarea>
+<textarea id="obs" placeholder="Conte mais sobre o que procura."></textarea>
+</fieldset>
+
+<p id="venda-privacidade" class="muted" hidden>Não envie documentos pelo WhatsApp. Se decidir publicar, você envia os documentos na área privada de verificação. Eles não aparecem no anúncio.</p>
 
 <label class="consent">
 <input type="checkbox" required>
 <span>Concordo em encaminhar os dados informados à Intermediei pelo WhatsApp para atendimento comercial. Este formulário não armazena os dados em um banco de dados.</span>
 </label>
 
-<button type="submit">Enviar pelo WhatsApp</button>
+<button type="submit">Continuar no WhatsApp</button>
 </form>
 </section>
 
+<section aria-labelledby="duvidas">
+<h2 id="duvidas">Dúvidas frequentes</h2>
+<details><summary>Preciso criar conta para falar com a Intermediei?</summary>
+<p class="muted">Não. O formulário prepara uma mensagem para você revisar antes de enviar pelo WhatsApp. A conta é usada para a etapa de publicação.</p></details>
+<details><summary>Quem vê os documentos do veículo?</summary>
+<p class="muted">A equipe autorizada analisa os documentos em uma área privada. Os arquivos não aparecem na vitrine. A análise não substitui vistoria nem consulta oficial de restrições.</p></details>
+<details><summary>O atendimento inicial já me compromete a contratar?</summary>
+<p class="muted">Não. Os serviços, encargos e condições aplicáveis são combinados antes de você contratar.</p></details>
+</section>
+</main>
 <footer>
 <h2>intermediei.</h2>
 <p>Conectamos pessoas. Facilitamos negócios.</p>
@@ -209,33 +238,64 @@ intermediei<span>.</span>
 <script>
 const campo = id => document.getElementById(id);
 function atualizar(){
-campo('dadosVenda').hidden = campo('objetivo').value !== 'Vender';
+const vender = campo('objetivo').value === 'Vender';
+for(const id of ['comprador-nome','comprador-tipo','comprador-detalhes']){
+campo(id).hidden = vender;
+campo(id).disabled = vender;
+}
+campo('ano').required = vender;
+campo('ano-ajuda').hidden = !vender;
+if(vender) campo('ano').setAttribute('pattern','[0-9]{4}');
+else campo('ano').removeAttribute('pattern');
+campo('ano-rotulo').textContent = vender ? 'Ano do veículo' : 'Ano de fabricação ou preferência';
+campo('venda-privacidade').hidden = !vender;
+campo('cadastro-ajuda').textContent = vender
+? 'Informe a cidade, a marca e o modelo e o ano do veículo. A mensagem fica pronta para você revisar e enviar no WhatsApp.'
+: 'Preencha as informações para iniciar seu atendimento pelo WhatsApp.';
 }
 function abrirCadastro(tipo){
 campo('objetivo').value = tipo;
 atualizar();
-campo('cadastro').scrollIntoView({behavior:'smooth'});
+campo('objetivo').focus({preventScroll:true});
+campo('cadastro').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 campo('objetivo').addEventListener('change',atualizar);
+for(const id of ['cidade','modelo']){
+const input = campo(id);
+input.addEventListener('input',()=>input.setCustomValidity(''));
+input.addEventListener('blur',()=>{input.value=input.value.trim()});
+}
 
 campo('formulario').addEventListener('submit',function(e){
 e.preventDefault();
-let mensagem = [
+const valor = id => campo(id).value.trim();
+const vender = valor('objetivo') === 'Vender';
+for(const id of ['cidade','modelo']){
+if(!valor(id)){
+const input = campo(id);
+input.setCustomValidity(id === 'cidade' ? 'Informe sua cidade.' : 'Informe a marca e o modelo.');
+input.reportValidity();
+return;
+}
+}
+const mensagem = vender ? [
+'Olá, Intermediei! Quero vender meu veículo.',
+'Cidade: '+valor('cidade'),
+'Marca e modelo: '+valor('modelo'),
+'Ano: '+valor('ano')
+] : [
 'Olá, Intermediei!',
 'Gostaria de iniciar um atendimento.',
 '',
-'Objetivo: '+campo('objetivo').value,
-'Nome: '+campo('nome').value,
-'Cidade: '+campo('cidade').value,
-'Tipo: '+campo('tipo').value,
-'Modelo: '+campo('modelo').value,
-'Ano: '+campo('ano').value,
-'Valor: '+Number(campo('valor').value).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
+'Objetivo: Comprar',
+'Nome: '+valor('nome'),
+'Cidade: '+valor('cidade'),
+'Tipo: '+valor('tipo'),
+'Modelo: '+valor('modelo'),
+'Ano: '+valor('ano'),
+'Valor: '+Number(valor('valor')).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),
+'Observações: '+valor('obs')
 ];
-if(campo('objetivo').value==='Vender'){
-mensagem.push('Quilometragem: '+campo('km').value);
-}
-mensagem.push('Observações: '+campo('obs').value);
 window.location.href='https://wa.me/5571993119091?text='+encodeURIComponent(mensagem.join('\n'));
 });
 atualizar();

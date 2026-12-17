@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; connect-src https://*.supabase.co; form-action 'none'; base-uri 'none'">
+<title>Verificação de anúncio | Intermediei</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#0b1426;color:#f6f8ff;font:16px/1.55 system-ui,sans-serif;color-scheme:dark}
+header{border-bottom:1px solid #2a3d5c}header div,main,footer{width:min(100% - 32px,760px);margin-inline:auto}
+header div{min-height:65px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}a{color:#b2ccff;text-underline-offset:4px}.brand{color:#fff;font-size:25px;font-weight:800;letter-spacing:-.05em;text-decoration:none}.brand span{color:#77a7ff}
+main{padding:32px 0 48px}.eyebrow{font-weight:750;color:#a7c5ff;text-transform:uppercase;font-size:.76rem;letter-spacing:.15em}h1{font-size:clamp(28px,7vw,43px);line-height:1.1;margin:8px 0 12px}h2{font-size:22px;margin:4px 0 12px}h3{font-size:18px;margin:5px 0}
+p{color:#c5d2e9}section,.panel{background:#14213a;border:1px solid #3a4b6b;padding:clamp(15px,4vw,24px);border-radius:15px;margin:14px 0}
+fieldset{padding:0;border:0;margin:0;min-width:0}label{display:block;margin-top:11px;font-weight:650}input,select,textarea,button{font:inherit}input:not([type=checkbox]),select,textarea{width:100%;min-height:44px;background:#0b1426;border:1px solid #546a8c;border-radius:8px;padding:8px 10px;color:inherit}
+input[type=file]{font-size:.88rem}textarea{min-height:90px}button,.btn{display:inline-block;color:#0b1426;background:#a7c5ff;min-height:44px;padding:8px 13px;border:0;border-radius:9px;font-weight:750;cursor:pointer;text-decoration:none;margin:12px 8px 0 0}button:disabled{opacity:.55;cursor:default}
+.secondary{background:#223654;color:#ebf2ff;border:1px solid #617a9d}.sub{color:#b7c6e1;font-size:.88rem}.notice{background:#352810;border-color:#ac8140;color:#ffe8b5}
+#message:not(:empty){padding:12px 14px;background:#111e36;border-left:4px solid #a7c5ff;border-radius:6px;margin:14px 0}#message[data-error=true]{border-color:#ffaaa5}
+article{overflow-wrap:anywhere;padding:12px 0;border-bottom:1px solid #3a4b6b}article:last-child{border:0}.mark{display:inline-block;font-size:.82rem;padding:3px 9px;border:1px solid #6380ab;border-radius:30px;color:#d8e6ff}
+footer{padding:0 0 28px;color:#aebfdb;font-size:.85rem}:focus-visible{outline:3px solid #b4cdff;outline-offset:3px}
+</style>
+<script defer src="conta-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script defer src="verificacao.js"></script>
+</head><body>
+<header><div><a href="./" class="brand">intermediei<span>.</span></a><a href="conta.html">Minha conta</a></div></header>
+<main>
+<div class="eyebrow">Intermediação automotiva</div><h1>Envie seu anúncio para análise</h1>
+<p>O anúncio fica em análise. CRLV-e, foto do chassi e autorização, quando necessária, não aparecem na vitrine.</p>
+<p id="notice" class="panel notice">Área piloto. Não envie documentos reais pela prévia.</p>
+<div id="message" role="status" aria-live="polite">Carregando…</div>
+<div id="entry" hidden><a class="btn" href="conta.html">Entrar na sua conta</a><a class="btn secondary" href="?demo=1">Ver demonstração sem upload</a></div>
+<section id="reviewer-mfa" hidden aria-labelledby="mfa-title">
+<h2 id="mfa-title">Autenticação em duas etapas</h2>
+<p>Para abrir a fila interna, confirme o código de seis dígitos do seu aplicativo autenticador.</p>
+<button id="mfa-setup" type="button" hidden>Configurar aplicativo autenticador</button>
+<div id="mfa-key-box" hidden>
+<p>Adicione uma conta do tipo “baseada em tempo” no aplicativo autenticador e insira a chave abaixo. Não compartilhe essa chave.</p>
+<label for="mfa-key">Chave de configuração</label><input id="mfa-key" readonly autocomplete="off" spellcheck="false">
+</div>
+<form id="mfa-form" hidden>
+<label for="mfa-code">Código do autenticador</label>
+<input id="mfa-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+<button id="mfa-confirm" type="submit">Confirmar e abrir fila</button>
+</form></section>
+<section id="seller" hidden><h2>Dados do anúncio</h2>
+<form id="request" method="post"><fieldset id="request-fields" disabled>
+<label for="seller-type">Você anuncia como</label>
+<select id="seller-type" name="seller-type"><option value="private">Particular</option><option value="dealer">Loja</option></select>
+<div id="dealer-fields" hidden><label for="business">Razão social da loja</label><input id="business" maxlength="120" disabled>
+<label for="cnpj">CNPJ</label><input id="cnpj" maxlength="24" autocomplete="off" disabled><p class="sub">A situação do CNPJ e o vínculo com a loja serão conferidos na análise. CNPJ válido não comprova representação.</p></div>
+<label for="vehicle">Marca, modelo e ano</label><input id="vehicle" placeholder="Ex.: Fiat Argo 2022" minlength="3" maxlength="100" required>
+<label for="relationship">Quem é o titular?</label>
+<select id="relationship"><option value="owner">Eu ou a loja somos titulares</option><option value="authorized">Anuncio com autorização do titular</option></select>
+<div id="uploads" hidden>
+<label for="crlv">CRLV-e (PDF, JPEG ou PNG)</label><input id="crlv" type="file" accept=".pdf,.jpg,.jpeg,.png" disabled>
+<label for="chassi">Foto nítida da gravação do chassi (JPEG ou PNG)</label><input id="chassi" type="file" accept=".jpg,.jpeg,.png" disabled>
+<div id="authz" hidden><label for="autorizacao">Autorização de venda (PDF, JPEG ou PNG)</label><input id="autorizacao" type="file" accept=".pdf,.jpg,.jpeg,.png" disabled></div>
+<p class="sub" id="file-hint">Até 5 MB por arquivo. No piloto, use apenas arquivos fictícios sem dados reais.</p>
+</div>
+<p id="demoInput" class="sub" hidden>Na demonstração, o CRLV-e e a foto do chassi são dados fictícios. Não é preciso enviar nenhum arquivo.</p>
+<label><input id="ack" type="checkbox" required> Entendi que estes dados são privados e este ambiente é apenas para teste.</label>
+<button id="submit" type="submit">Enviar para análise</button>
+</fieldset></form></section>
+<section id="requests" hidden><h2 id="queue-title">Meus pedidos de análise</h2><div id="request-list"></div></section>
+</main><footer>A conferência não substitui vistoria nem consulta oficial de restrições.</footer>
+</body></html>
