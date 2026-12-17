@@ -12,7 +12,7 @@
 header{border-bottom:1px solid #304465}header div,main,footer{width:min(100% - 32px,1050px);margin-inline:auto}
 header div{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 a{color:#b9d0ff;text-underline-offset:4px}.brand{color:#fff;text-decoration:none;font-weight:850;font-size:26px;letter-spacing:-.06em}.brand span{color:#6c9eff}
-.hero{padding:clamp(32px,7vw,76px) 0 24px}.hero p{max-width:62ch}.kicker{color:#a5c4ff;text-transform:uppercase;font-size:.75rem;letter-spacing:.16em;font-weight:750}
+.hero{padding:clamp(32px,7vw,76px) 0 24px}.hero p{max-width:62ch}.pilot ul{padding-left:20px;color:#c8d5eb}.pilot li+li{margin-top:4px}.pilot .note{font-size:.9rem}.pilot .btn{margin-top:12px}.kicker{color:#a5c4ff;text-transform:uppercase;font-size:.75rem;letter-spacing:.16em;font-weight:750}
 h1{margin:8px 0;font-size:clamp(35px,7vw,66px);line-height:1.08;letter-spacing:-.05em}h2,h3,p{margin:0 0 8px}p{color:#c8d5eb}
 #demo{padding:9px 12px;border:1px solid #8e703a;background:#332911;color:#ffebba;border-radius:10px;margin:0 0 12px}
 .vitrine{background:#142139;border:1px solid #35486b;border-radius:20px;padding:clamp(14px,4vw,30px)}
@@ -25,7 +25,7 @@ button,.btn{font:inherit;min-height:44px;border-radius:9px;font-weight:700;paddi
 button{border:1px solid #64789a;background:#182943;color:#f3f7ff;cursor:pointer}.btn{border:1px solid #9ec2ff;color:#0b1426;background:#a5c4ff;text-decoration:none}.ad .btn{margin-top:8px}
 :focus-visible{outline:3px solid #cfe0ff;outline-offset:3px}[hidden]{display:none!important}
 .pitch{margin:25px 0 34px;display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap;border-top:1px solid #35486b;padding-top:22px}.pitch div{flex:1 1 260px}.pitch ul{padding-left:20px;color:#c8d5eb}.pitch li+li{margin-top:4px}.pitch .note{font-size:.9rem}.pitch h2{font-size:22px}footer{padding:0 0 26px;font-size:.86rem;color:#b9c7df}
-@media(max-width:540px){.ad{grid-template-columns:minmax(0,1fr)}.logo{aspect-ratio:3/1}.actions span{order:-1;flex-basis:100%;padding:0}.pitch .btn{width:100%}}
+@media(max-width:540px){.ad{grid-template-columns:minmax(0,1fr)}.logo{aspect-ratio:3/1}.actions span{order:-1;flex-basis:100%;padding:0}.pitch .btn,.pilot .btn{width:100%}}
 </style>
 <script defer src="parceiros-config.js"></script>
 <script defer src="parceiros.js"></script>
@@ -33,27 +33,11 @@ button{border:1px solid #64789a;background:#182943;color:#f3f7ff;cursor:pointer}
 <body>
 <header><div><a class="brand" href="./">intermediei<span>.</span></a><a href="./">Voltar ao site</a></div></header>
 <main>
-<section class="hero" aria-labelledby="headline">
-  <span class="kicker">PARCERIAS AUTOMOTIVAS</span>
-  <h1 id="headline">Vitrine de parceiros</h1>
-  <p>Conheça marcas e serviços para quem compra, vende ou cuida de carros e motos.</p>
-</section>
-<p id="demo" hidden>Prévia com exemplos fictícios. Nenhuma destas marcas está sendo anunciada.</p>
-<section class="vitrine" aria-labelledby="vitrine-title" aria-roledescription="carrossel">
-  <h2 id="vitrine-title">Espaços publicitários</h2>
-  <p id="empty">Nenhum anúncio disponível no momento.</p>
-  <div id="actions" class="actions" hidden>
-    <button id="rotation" type="button">Pausar rotação</button>
-    <button id="previous" type="button">Anterior</button>
-    <button id="next" type="button">Próximo</button>
-    <span id="counter" aria-hidden="true"></span>
-  </div>
-  <div id="slides" aria-live="off"></div>
-</section>
-<section class="pitch" id="lojas" aria-labelledby="lojas-title">
+<section class="hero pilot" id="lojas" aria-labelledby="lojas-title">
   <div>
-    <h2 id="lojas-title">Tenho uma loja de veículos</h2>
-    <p>Piloto de 14 dias para destacar até dois veículos escolhidos pela loja.</p>
+    <span class="kicker">PARCERIA PARA LOJAS DE VEÍCULOS</span>
+    <h1 id="lojas-title">Destaque até dois veículos do seu estoque</h1>
+    <p>Em um piloto de 14 dias, a Intermediei cuida das fotos, da divulgação e do primeiro atendimento aos interessados.</p>
     <ul>
       <li>Fotos e preparação dos anúncios.</li>
       <li>Divulgação no Instagram e no Facebook da Intermediei.</li>
@@ -62,6 +46,19 @@ button{border:1px solid #64789a;background:#182943;color:#f3f7ff;cursor:pointer}
     <p class="note">A negociação final fica com a loja. Tráfego pago é opcional e combinado à parte.</p>
   </div>
   <a class="btn" href="https://wa.me/5571993119091?text=Oi%2C%20Intermediei%21%20Tenho%20uma%20loja%20e%20quero%20conhecer%20o%20piloto%20para%20meus%20ve%C3%ADculos.">Conversar sobre o piloto</a>
+</section>
+<p id="demo" hidden>Prévia com exemplos fictícios. Nenhuma destas marcas está sendo anunciada.</p>
+<section class="vitrine" aria-labelledby="vitrine-title" aria-roledescription="carrossel">
+  <h2 id="vitrine-title">Vitrine de parceiros</h2>
+  <p>Espaços publicitários para marcas e serviços de quem compra, vende ou cuida de carros e motos.</p>
+  <p id="empty">Nenhum anúncio disponível no momento.</p>
+  <div id="actions" class="actions" hidden>
+    <button id="rotation" type="button">Pausar rotação</button>
+    <button id="previous" type="button">Anterior</button>
+    <button id="next" type="button">Próximo</button>
+    <span id="counter" aria-hidden="true"></span>
+  </div>
+  <div id="slides" aria-live="off"></div>
 </section>
 <section class="pitch" aria-labelledby="pitch-title">
   <div><h2 id="pitch-title">Sua marca na vitrine</h2><p>Espaço de publicidade para marcas e serviços automotivos. Este formato é separado do piloto para o estoque da loja.</p></div>
