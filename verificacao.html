@@ -28,6 +28,19 @@ footer{padding:0 0 28px;color:#aebfdb;font-size:.85rem}:focus-visible{outline:3p
 <p id="notice" class="panel notice">Área piloto. Não envie documentos reais pela prévia.</p>
 <div id="message" role="status" aria-live="polite">Carregando…</div>
 <div id="entry" hidden><a class="btn" href="conta.html">Entrar na sua conta</a><a class="btn secondary" href="?demo=1">Ver demonstração sem upload</a></div>
+<section id="reviewer-mfa" hidden aria-labelledby="mfa-title">
+<h2 id="mfa-title">Autenticação em duas etapas</h2>
+<p>Para abrir a fila interna, confirme o código de seis dígitos do seu aplicativo autenticador.</p>
+<button id="mfa-setup" type="button" hidden>Configurar aplicativo autenticador</button>
+<div id="mfa-key-box" hidden>
+<p>Adicione uma conta do tipo “baseada em tempo” no aplicativo autenticador e insira a chave abaixo. Não compartilhe essa chave.</p>
+<label for="mfa-key">Chave de configuração</label><input id="mfa-key" readonly autocomplete="off" spellcheck="false">
+</div>
+<form id="mfa-form" hidden>
+<label for="mfa-code">Código do autenticador</label>
+<input id="mfa-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+<button id="mfa-confirm" type="submit">Confirmar e abrir fila</button>
+</form></section>
 <section id="seller" hidden><h2>Dados do anúncio</h2>
 <form id="request" method="post"><fieldset id="request-fields" disabled>
 <label for="seller-type">Você anuncia como</label>

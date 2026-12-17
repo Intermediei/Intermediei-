@@ -5,7 +5,7 @@
   const demo=location.origin===specialPreview&&new URLSearchParams(location.search).get("demo")==="1";
   const bucket="im-verification-private";
   const statusNames={draft:"Rascunho",submitted:"Em análise",approved:"Conferido na revisão interna",needs_changes:"Precisa corrigir"};
-  const publicFields="id,user_id,seller_type,business_name,cnpj,relationship,vehicle,status,created_at,expires_at,submitted_at,decided_at,reviewer_note";
+  const publicFields="id,user_id,seller_type,business_name,cnpj,relationship,vehicle,status,created_at,expires_at,submitted_at,decided_at,reviewer_note,retention_purged_at";
   let api,mode,user,draftId=null;
   function status(msg="",error=false){$("message").textContent=msg;$("message").dataset.error=String(error);}
   function el(tag,value,cls){const e=document.createElement(tag);if(value)e.textContent=value;if(cls)e.className=cls;return e;}
@@ -166,6 +166,7 @@
       const card=el("article");card.append(el("h3",row.vehicle),el("p",row.seller_type==="dealer"?"Loja":"Particular","sub"),el("span",statusNames[row.status]||"Em análise","mark"));
       if(row.business_name)card.append(el("p",row.business_name+(mode==="reviewer"&&row.cnpj?" · CNPJ "+row.cnpj:""),"sub"));
       if(row.reviewer_note)card.append(el("p",row.reviewer_note));
+      if(row.retention_purged_at)card.append(el("p","Anexos excluídos. Se precisar corrigir, envie um novo pedido.","sub"));
       if(!demo&&mode==="seller"&&row.status==="draft"&&Date.parse(row.expires_at)>Date.now())resumeDraft(card,row);
       if(!demo&&row.status!=="draft"&&Date.parse(row.expires_at)>Date.now())getFiles(card,row);
       if(mode==="reviewer"&&row.status==="submitted"&&Date.parse(row.expires_at)>Date.now())reviewBlock(card,row);
@@ -175,6 +176,47 @@
   async function listRequests(){
     const {data,error}=await api.from("im_verification_requests").select(publicFields).order("created_at",{ascending:false}).limit(30);
     if(error)throw error;render(data||[]);
+  }
+  async function reviewerMfa(){
+    const panel=$("reviewer-mfa"), setup=$("mfa-setup"), form=$("mfa-form"),
+      code=$("mfa-code"), confirm=$("mfa-confirm"), key=$("mfa-key");
+    const result=await api.auth.mfa.listFactors();if(result.error)throw result.error;
+    let factor=result.data.totp[0]?.id;
+    panel.hidden=false;setup.hidden=!!factor;form.hidden=!factor;
+    status("Confirme o segundo fator para acessar a fila interna.");
+    setup.onclick=async()=>{
+      setup.disabled=true;
+      try{
+        const label="Intermediei - revisão interna";
+        // Só remove configuração inacabada deste mesmo recurso se a pessoa recomeçar.
+        const latest=await api.auth.mfa.listFactors();if(latest.error)throw latest.error;
+        if(latest.data.totp.length){factor=latest.data.totp[0].id;setup.hidden=true;form.hidden=false;code.focus();return;}
+        for(const previous of (latest.data.all||[])){
+          if(previous.factor_type==="totp"&&previous.status==="unverified"&&previous.friendly_name===label){
+            const abandoned=await api.auth.mfa.unenroll({factorId:previous.id});if(abandoned.error)throw abandoned.error;
+          }
+        }
+        const enrollment=await api.auth.mfa.enroll({factorType:"totp",friendlyName:label});
+        if(enrollment.error||!enrollment.data?.totp?.secret)throw enrollment.error||Error("MFA setup");
+        factor=enrollment.data.id;key.value=enrollment.data.totp.secret;$("mfa-key-box").hidden=false;
+        setup.hidden=true;form.hidden=false;key.focus();
+      }catch{status("Não foi possível configurar o autenticador. Tente novamente.",true);}
+      finally{setup.disabled=false;}
+    };
+    form.onsubmit=async event=>{
+      event.preventDefault();if(!factor||!/^\d{6}$/.test(code.value))return;
+      confirm.disabled=true;
+      try{
+        const result=await api.auth.mfa.challengeAndVerify({factorId:factor,code:code.value});
+        if(result.error){status("Código inválido ou expirado. Use o código atual do aplicativo.",true);return;}
+        code.value="";key.value="";
+        const access=await api.rpc("im_verification_mode");
+        if(access.error||access.data!=="reviewer")throw access.error||Error("MFA prohibited");
+        mode="reviewer";panel.hidden=true;await listRequests();status();
+      }catch{status("Não foi possível abrir a fila interna. Entre novamente.",true);}
+      finally{code.value="";confirm.disabled=false;}
+    };
+    window.addEventListener("pagehide",()=>{key.value="";code.value="";},{once:true});
   }
   async function boot(){
     if(demo){mode="seller";homeForm();render([]);status("Modo demonstração. Nenhum dado é enviado ou salvo.");return;}
@@ -191,6 +233,7 @@
       if(who.error||!user){status("Entre na sua conta ou veja a demonstração.");$("entry").hidden=false;return;}
       const access=await api.rpc("im_verification_mode");if(access.error)throw access.error;
       mode=access.data;
+      if(mode==="reviewer_mfa"){await reviewerMfa();return;}
       if(mode!=="seller"&&mode!=="reviewer"){status("Envio restrito às contas autorizadas para o piloto.");$("entry").hidden=false;return;}
       if(mode==="seller")homeForm();
       await listRequests();status();
