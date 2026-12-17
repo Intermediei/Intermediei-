@@ -1,8 +1,8 @@
 /* Autenticação nos endereços aprovados. Use apenas chave publishable. */
 const intermedieiProductionOrigin = "https://intermedieiauto.com.br";
 // Ativar cada etapa só depois da validação de domínio, TLS, SMTP e funções privadas.
-const intermedieiProductionAuthEnabled = false;
-const intermedieiProductionReviewEnabled = false;
+const intermedieiProductionAuthEnabled = true;
+const intermedieiProductionReviewEnabled = true;
 const intermedieiProductionIntakeEnabled = false;
 const intermedieiProduction = location.origin === intermedieiProductionOrigin;
 const intermedieiAuthOrigins = [
