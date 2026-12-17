@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1426">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src https://*.supabase.co; form-action 'none'; base-uri 'none'">
+<title>Minha conta | Intermediei</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0b1426;color:#f6f8ff;font:16px/1.55 system-ui,sans-serif;color-scheme:dark}
+header{border-bottom:1px solid #293c59}header div{max-width:920px;padding:18px 20px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+a{color:#a5c4ff;text-underline-offset:4px}.brand{font-size:24px;font-weight:800;letter-spacing:-.06em;color:#fff;text-decoration:none}.brand span{color:#6b9bff}
+main{padding:clamp(24px,7vw,72px) 16px;display:grid;place-items:start center;background:radial-gradient(ellipse at 65% 0,#183b72 0,transparent 65%)}
+.card{width:min(100%,480px);padding:clamp(18px,5vw,32px);border:1px solid #334667;background:#142139;border-radius:20px;box-shadow:0 16px 44px #050b1970}
+.kicker{font-size:.75rem;letter-spacing:.19em;text-transform:uppercase;color:#a5c4ff;font-weight:750}
+h1{margin:10px 0 0;font-size:clamp(26px,7vw,36px);line-height:1.12;letter-spacing:-.04em}
+p{color:#c6d2e5;margin:10px 0 18px}fieldset{border:0;padding:0;margin:0;min-width:0}
+label{display:block;font-weight:650;margin:12px 0 4px}
+input,button{font:inherit;min-height:46px;border-radius:10px}
+input{width:100%;background:#0b1426;border:1px solid #5b7192;color:#fff;padding:9px 12px}
+button{cursor:pointer;border:0;font-weight:750;background:#a5c4ff;color:#0b1426;padding:9px 14px}
+button[type=submit],#logout{width:100%;margin-top:18px}
+button:disabled{cursor:not-allowed;opacity:.6}
+button.secondary{background:transparent;color:#bcd1ff;text-decoration:underline;text-underline-offset:4px;padding-inline:4px}
+.actions{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:8px}
+:focus-visible{outline:3px solid #a5c4ff;outline-offset:3px}
+#msg:not(:empty){font-size:.92rem;padding:10px 12px;background:#0b1426;border-radius:9px;margin:12px 0;border-left:3px solid #9dc2ff}
+#msg[data-error=true]{border-color:#ffadad;color:#ffd7d7}#who{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+</style>
+<script defer src="conta-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script defer src="conta.js"></script>
+</head>
+<body>
+<header><div><a class="brand" href="./">intermediei<span>.</span></a><a href="./">Voltar ao site</a></div></header>
+<main>
+<div class="card">
+<div class="kicker">Área do cliente</div>
+<h1 id="title" tabindex="-1">Entrar na sua conta</h1>
+<p id="intro">Use seu e-mail para acessar a Intermediei.</p>
+<div id="msg" role="status" aria-live="polite" aria-atomic="true">Carregando o acesso…</div>
+<noscript><p>Ative o JavaScript para acessar sua conta.</p></noscript>
+<form id="form" method="post" autocomplete="on">
+<fieldset id="fields" disabled>
+<div id="email-row">
+<label for="email">E-mail</label>
+<input id="email" name="email" type="email" autocomplete="email" maxlength="254" autocapitalize="off" required>
+</div>
+<div id="password-row">
+<label id="password-label" for="password">Senha</label>
+<input id="password" name="password" type="password" autocomplete="current-password" required>
+</div>
+<div id="confirm-row" hidden>
+<label for="confirm">Repita a senha</label>
+<input id="confirm" name="confirm" type="password" autocomplete="new-password" disabled>
+</div>
+<button id="submit" type="submit">Entrar</button>
+<div class="actions">
+<button class="secondary" id="create" type="button">Criar conta</button>
+<button class="secondary" id="forgot" type="button">Esqueci minha senha</button>
+<button class="secondary" id="back" type="button" hidden>Voltar ao login</button>
+</div>
+</fieldset>
+</form>
+<div id="account" hidden>
+<p>Você entrou como <strong id="who"></strong>.</p>
+<button id="logout" type="button">Sair desta sessão</button>
+</div>
+</div>
+</main>
+</body>
+</html>
