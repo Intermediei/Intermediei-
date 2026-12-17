@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intermediei | Compra e Venda de Veículos</title>
-<meta name="description" content="Intermediação de carros e motos em Salvador e região.">
+<meta name="description" content="Intermediação para compra e venda de carros e motos.">
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -32,6 +32,7 @@ h2{font-size:30px;margin-top:0}
 .card p{color:#bac8df;line-height:1.6}
 .symbol{font-size:30px}
 form{background:#142139;border:1px solid #293c59;border-radius:16px;padding:24px;max-width:650px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
 label{display:block;margin:14px 0 6px;font-size:14px}
 input,select,textarea{width:100%;background:#0B1426;color:#fff;border:1px solid #40516c;border-radius:8px;padding:14px;font-size:16px}
 textarea{min-height:100px}
@@ -149,7 +150,7 @@ intermediei<span>.</span>
 <section id="cadastro">
 <div class="eyebrow">VAMOS COMEÇAR</div>
 <h2>Seu próximo negócio</h2>
-<p class="muted">Preencha as informações para iniciar seu atendimento pelo WhatsApp.</p>
+<p class="muted" id="cadastro-ajuda">Preencha as informações para iniciar seu atendimento pelo WhatsApp.</p>
 
 <form id="formulario">
 <label for="objetivo">O que deseja fazer?</label>
@@ -158,41 +159,44 @@ intermediei<span>.</span>
 <option value="Vender">Vender um veículo</option>
 </select>
 
+<fieldset id="comprador-nome">
 <label for="nome">Nome completo</label>
 <input id="nome" autocomplete="name" required>
+</fieldset>
 
 <label for="cidade">Cidade</label>
 <input id="cidade" required>
 
+<fieldset id="comprador-tipo">
 <label for="tipo">Tipo de veículo</label>
 <select id="tipo">
 <option>Carro</option>
 <option>Moto</option>
 </select>
+</fieldset>
 
 <label for="modelo">Marca e modelo</label>
 <input id="modelo" placeholder="Ex.: Toyota Corolla" required>
 
-<label for="ano">Ano de fabricação ou preferência</label>
-<input id="ano" placeholder="Ex.: 2022">
+<label for="ano" id="ano-rotulo">Ano de fabricação ou preferência</label>
+<input id="ano" inputmode="numeric" placeholder="Ex.: 2022">
 
-<label for="valor">Valor pretendido ou orçamento (R$)</label>
+<fieldset id="comprador-detalhes">
+<label for="valor">Orçamento (R$)</label>
 <input id="valor" type="number" min="1" required>
 
-<div id="dadosVenda" hidden>
-<label for="km">Quilometragem</label>
-<input id="km" type="number" min="0">
-</div>
-
 <label for="obs">Informações adicionais</label>
-<textarea id="obs" placeholder="Conte mais sobre o que procura ou deseja vender."></textarea>
+<textarea id="obs" placeholder="Conte mais sobre o que procura."></textarea>
+</fieldset>
+
+<p id="venda-privacidade" class="muted" hidden>Não envie documentos pelo WhatsApp. Se decidir publicar, você envia os documentos na área privada de verificação. Eles não aparecem no anúncio.</p>
 
 <label class="consent">
 <input type="checkbox" required>
 <span>Concordo em encaminhar os dados informados à Intermediei pelo WhatsApp para atendimento comercial. Este formulário não armazena os dados em um banco de dados.</span>
 </label>
 
-<button type="submit">Enviar pelo WhatsApp</button>
+<button type="submit">Continuar no WhatsApp</button>
 </form>
 </section>
 
@@ -210,33 +214,48 @@ intermediei<span>.</span>
 <script>
 const campo = id => document.getElementById(id);
 function atualizar(){
-campo('dadosVenda').hidden = campo('objetivo').value !== 'Vender';
+const vender = campo('objetivo').value === 'Vender';
+for(const id of ['comprador-nome','comprador-tipo','comprador-detalhes']){
+campo(id).hidden = vender;
+campo(id).disabled = vender;
+}
+campo('ano').required = vender;
+campo('ano-rotulo').textContent = vender ? 'Ano do veículo' : 'Ano de fabricação ou preferência';
+campo('venda-privacidade').hidden = !vender;
+campo('cadastro-ajuda').textContent = vender
+? 'Informe a cidade, a marca e o modelo e o ano do veículo. A mensagem fica pronta para você revisar e enviar no WhatsApp.'
+: 'Preencha as informações para iniciar seu atendimento pelo WhatsApp.';
 }
 function abrirCadastro(tipo){
 campo('objetivo').value = tipo;
 atualizar();
+campo('objetivo').focus({preventScroll:true});
 campo('cadastro').scrollIntoView({behavior:'smooth'});
 }
 campo('objetivo').addEventListener('change',atualizar);
 
 campo('formulario').addEventListener('submit',function(e){
 e.preventDefault();
-let mensagem = [
+const valor = id => campo(id).value.trim();
+const vender = valor('objetivo') === 'Vender';
+const mensagem = vender ? [
+'Olá, Intermediei! Quero vender meu veículo.',
+'Cidade: '+valor('cidade'),
+'Marca e modelo: '+valor('modelo'),
+'Ano: '+valor('ano')
+] : [
 'Olá, Intermediei!',
 'Gostaria de iniciar um atendimento.',
 '',
-'Objetivo: '+campo('objetivo').value,
-'Nome: '+campo('nome').value,
-'Cidade: '+campo('cidade').value,
-'Tipo: '+campo('tipo').value,
-'Modelo: '+campo('modelo').value,
-'Ano: '+campo('ano').value,
-'Valor: '+Number(campo('valor').value).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
+'Objetivo: Comprar',
+'Nome: '+valor('nome'),
+'Cidade: '+valor('cidade'),
+'Tipo: '+valor('tipo'),
+'Modelo: '+valor('modelo'),
+'Ano: '+valor('ano'),
+'Valor: '+Number(valor('valor')).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),
+'Observações: '+valor('obs')
 ];
-if(campo('objetivo').value==='Vender'){
-mensagem.push('Quilometragem: '+campo('km').value);
-}
-mensagem.push('Observações: '+campo('obs').value);
 window.location.href='https://wa.me/5571993119091?text='+encodeURIComponent(mensagem.join('\n'));
 });
 atualizar();
