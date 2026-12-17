@@ -2,7 +2,8 @@
 (() => {
   const $=id=>document.getElementById(id);
   const specialPreview="https://deploy-preview-1--intermediei.netlify.app";
-  const demo=location.origin===specialPreview&&new URLSearchParams(location.search).get("demo")==="1";
+  const preview=location.origin===specialPreview;
+  const demo=preview&&new URLSearchParams(location.search).get("demo")==="1";
   const bucket="im-verification-private";
   const statusNames={draft:"Rascunho",submitted:"Em análise",approved:"Conferido na revisão interna",needs_changes:"Precisa corrigir"};
   const publicFields="id,user_id,seller_type,business_name,cnpj,relationship,vehicle,status,created_at,expires_at,submitted_at,decided_at,reviewer_note,retention_purged_at";
@@ -34,7 +35,7 @@
   function msg(error){
     const v=error?.message||"";
     for(const [code,human] of Object.entries({
-      IM_REQUEST_LIMIT:"Você atingiu o limite de solicitações de teste neste mês.",
+      IM_REQUEST_LIMIT:"Você atingiu o limite de solicitações neste mês.",
       IM_MISSING_DOCUMENTS:"Faltam arquivos para enviar este pedido.",
       IM_NOTE_REQUIRED:"Informe ao vendedor o que precisa ser corrigido.",
       IM_NOTE_TOO_LONG:"O comentário pode ter até 500 caracteres.",
@@ -221,7 +222,16 @@
   async function boot(){
     if(demo){mode="seller";homeForm();render([]);status("Modo demonstração. Nenhum dado é enviado ou salvo.");return;}
     const c=window.INTERMEDIEI_AUTH;
-    if(location.origin!==specialPreview||!c?.url||!c?.publishableKey||!window.supabase){
+    const production = c?.verificationProduction === true;
+    const review = production && c?.verificationReviewEnabled === true;
+    const intake = review && c?.verificationIntakeEnabled === true;
+    if(!preview) {
+      $("entry").querySelector('a[href="?demo=1"]').hidden=true;
+      $("notice").textContent="Envie documentos somente pela área privada quando a verificação estiver disponível.";
+      $("ack").parentElement.lastChild.textContent=" Entendi que estes documentos são privados e serão usados para a análise do anúncio.";
+      $("file-hint").textContent="Até 5 MB por arquivo. Envie somente os documentos solicitados.";
+    }
+    if((!preview&&!review)||!c?.url||!c?.publishableKey||!window.supabase){
       status("A área de análise ainda não está aceitando documentos.");return;
     }
     try {
@@ -230,14 +240,15 @@
         auth:{flowType:"pkce",detectSessionInUrl:false,persistSession:true,autoRefreshToken:true}
       });
       const who=await api.auth.getUser();user=who.data?.user;
-      if(who.error||!user){status("Entre na sua conta ou veja a demonstração.");$("entry").hidden=false;return;}
+      if(who.error||!user){status(preview?"Entre na sua conta ou veja a demonstração.":"Entre na sua conta para acessar a verificação.");$("entry").hidden=false;return;}
       const access=await api.rpc("im_verification_mode");if(access.error)throw access.error;
       mode=access.data;
       if(mode==="reviewer_mfa"){await reviewerMfa();return;}
-      if(mode!=="seller"&&mode!=="reviewer"){status("Envio restrito às contas autorizadas para o piloto.");$("entry").hidden=false;return;}
+      if(mode==="seller"&&production&&!intake){status("O envio de documentos ainda não está disponível.");return;}
+      if(mode!=="seller"&&mode!=="reviewer"){status(preview?"Envio restrito às contas autorizadas para o piloto.":"Acesso à verificação não disponível para esta conta.");$("entry").hidden=false;return;}
       if(mode==="seller")homeForm();
       await listRequests();status();
-    }catch(e){status("Envio não disponível. Você pode ver a demonstração sem arquivos.",true);$("entry").hidden=false;}
+    }catch(e){status(preview?"Envio não disponível. Você pode ver a demonstração sem arquivos.":"A verificação está indisponível no momento.",true);$("entry").hidden=false;}
   }
   void boot();
 })();
