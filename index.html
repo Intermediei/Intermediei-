@@ -82,7 +82,7 @@ intermediei<span>.</span>
 <h1>Compre ou venda <span>com a Intermediei.</span></h1>
 <p>Intermediação para carros e motos. Conte o que você quer vender ou encontrar, e nossa equipe ajuda no próximo passo.</p>
 <div class="actions">
-<button onclick="abrirCadastro('Vender')">Quero vender</button>
+<button data-metrica="venda" onclick="abrirCadastro('Vender')">Quero vender</button>
 <button class="secondary" onclick="abrirCadastro('Comprar')">Quero comprar</button>
 <a class="text-link" href="parceiros.html#lojas">Tenho uma loja</a>
 </div>
@@ -97,7 +97,7 @@ intermediei<span>.</span>
 <div class="symbol">🚘</div>
 <h3>Venda assistida</h3>
 <p>Divulgação estratégica e auxílio na negociação do seu veículo.</p>
-<button onclick="abrirCadastro('Vender')">Anunciar veículo</button>
+<button data-metrica="venda" onclick="abrirCadastro('Vender')">Anunciar veículo</button>
 </div>
 
 <div class="card">
@@ -301,5 +301,6 @@ window.location.href='https://wa.me/5571993119091?text='+encodeURIComponent(mens
 atualizar();
 </script>
 
+<script defer src="/metricas-cliques.js"></script>
 </body>
 </html>
